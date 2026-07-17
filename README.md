@@ -1,5 +1,7 @@
 # TP Concurrencia en Go
 
+![CI](https://github.com/luquesantiago/tp-concurrencia-go/actions/workflows/ci.yml/badge.svg)
+
 Trabajo práctico de concurrencia: simulación de una red de procesamiento de transacciones bancarias usando goroutines y canales.
 
 ## El problema
@@ -34,3 +36,23 @@ Goroutines, canales (con y sin buffer), cierre de canales, `sync.WaitGroup`, `se
 ## Requisitos
 
 Go 1.21 o superior.
+
+## Salida de ejemplo (parte 4)
+
+```text
+[1/50] Transacción 2 aprobada por el Nodo 3
+[2/50] Transacción 1 aprobada por el Nodo 1
+[3/50] Transacción 5 rechazada por Timeout de Red
+[4/50] Transacción 4 aprobada por el Nodo 4
+...
+[50/50] Transacción 50 aprobada por el Nodo 2
+
+Proceso finalizado.
+  Aprobadas:  41
+  Rechazadas: 9 (timeout de red > 250ms)
+  Total:      50 transacciones procesadas por 5 nodos.
+```
+
+El orden varía en cada ejecución: los 5 workers procesan en paralelo y
+cada validación simula una demora aleatoria de red (100–400 ms), con
+timeout de 250 ms.
